@@ -1,0 +1,19 @@
+import ExpSpecial
+import Bills9999979
+namespace RecordPacking.Simd
+open Window Short Short.Fixed.Frontier Short.Fixed.Frontier.Link OMA.S_oeis_a397260 Finset Strips
+set_option maxRecDepth 18000
+set_option maxHeartbeats 8000000
+
+theorem rest9999979_998 : total (exceptionCost 9999979 w998) 1 10 = 85790383915770 := by decide +kernel
+
+theorem paid9999979_998 : Payment 9999979 998 10 := by
+  refine plus_paid (g:=w998) (by decide) (safe_of ⟨by decide,by decide,tab998⟩)
+    (triple_plain (P:=9999979) (r:=998) (g:=w998) (safe_of ⟨by decide,by decide,tab998⟩) (by decide) ?_)
+    rest9999979_998 charge9999979_998 (by decide +kernel)
+  intro p hp
+  have up := (mem_Ico.mp hp).2
+  have ne : p ≠ lastP := by unfold lastP; omega
+  rw [goal, if_neg (by simp [ne])]
+#print axioms paid9999979_998
+end RecordPacking.Simd

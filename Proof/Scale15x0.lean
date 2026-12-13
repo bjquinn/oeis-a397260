@@ -1,0 +1,93 @@
+import ThinScan
+namespace RecordPacking.Thin
+open Finset Short Short.Fixed.Frontier
+set_option maxHeartbeats 9000000
+set_option maxRecDepth 18000
+def roster15 : Lookup :=
+  [(1439999,0x101010000010000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+   (1479999,0x1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+   (1499995,0x10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+   (1499996,0x10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+   (1499997,0x1010000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+   (1499998,0x10000000000000000000000000000000000000000000000000100000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000),
+   (1499999,0x5510010100400000000000000400000000000000000000000010100100000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)]
+
+theorem stripe15_1403 : Region roster15 15 1403 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_140 : Region roster15 15 140 1 := by
+  apply twig (by decide) (by decide) (by decide) [1403] (by decide +kernel)
+  intro u hu
+  simp at hu
+  rcases hu with rfl
+  · exact stripe15_1403
+
+theorem stripe15_141 : Region roster15 15 141 1 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_1427 : Region roster15 15 1427 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_142 : Region roster15 15 142 1 := by
+  apply twig (by decide) (by decide) (by decide) [1427] (by decide +kernel)
+  intro u hu
+  simp at hu
+  rcases hu with rfl
+  · exact stripe15_1427
+
+theorem stripe15_1430 : Region roster15 15 1430 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_1433 : Region roster15 15 1433 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_1435 : Region roster15 15 1435 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_1436 : Region roster15 15 1436 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_1437 : Region roster15 15 1437 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_1438 : Region roster15 15 1438 2 := by
+  apply twig (by decide) (by decide) (by decide) [] (by decide +kernel)
+  intro u hu
+  simp at hu
+
+theorem stripe15_14396 : Region roster15 15 14396 3 := 
+  screen_ok (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem stripe15_14398 : Region roster15 15 14398 3 := 
+  screen_ok (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem stripe15_143998 : Region roster15 15 143998 4 := 
+  screen_ok (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem stripe15_1439996 : Region roster15 15 1439996 5 := 
+  screen_ok (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem stripe15_1439998 : Region roster15 15 1439998 5 := 
+  screen_ok (by decide) (by decide) (by decide) (by decide +kernel)
+
+theorem stripe15_1439999 : Region roster15 15 1439999 5 := 
+  screen_ok (by decide) (by decide) (by decide) (by decide +kernel)
+
+#print axioms stripe15_1439999
+end RecordPacking.Thin

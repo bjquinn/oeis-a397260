@@ -1,0 +1,33 @@
+import NextStrips
+namespace RecordPacking.Window
+open Strips
+set_option maxRecDepth 18000
+set_option maxHeartbeats 20000000
+
+private theorem joinB15599999x996 (f : ℕ → ℕ) (a j : ℕ) {u v : ℕ} (x : total f a j = u) (y : total f (a+2^j) j = v) :
+    total f a (j+1) = u+v := by rw [total,x,y]
+
+theorem head15599999_996 : total (firstBill 15599999 w996) 1 15 = 18798340486875444 := by decide +kernel
+#print axioms head15599999_996
+theorem mid15599999_996 : total (groupBill 15599999 5 200 20000 block5_996) 4000 14 = 717834980277675 := by decide +kernel
+#print axioms mid15599999_996
+theorem fin15599999_996p0 : total (groupBill 15599999 20 50 100000 block20_996) 5000 13 = 434784155245506 := by decide +kernel
+theorem fin15599999_996p1 : total (groupBill 15599999 20 50 100000 block20_996) 13192 13 = 240045326961723 := by decide +kernel
+theorem fin15599999_996p2 : total (groupBill 15599999 20 50 100000 block20_996) 21384 13 = 107436947177700 := by decide +kernel
+theorem fin15599999_996p3 : total (groupBill 15599999 20 50 100000 block20_996) 29576 13 = 44544364571322 := by decide +kernel
+theorem fin15599999_996p4 : total (groupBill 15599999 20 50 100000 block20_996) 37768 13 = 50685957008631 := by decide +kernel
+theorem fin15599999_996p5 : total (groupBill 15599999 20 50 100000 block20_996) 45960 13 = 34852538461023 := by decide +kernel
+theorem fin15599999_996p6 : total (groupBill 15599999 20 50 100000 block20_996) 54152 13 = 15743615889987 := by decide +kernel
+theorem fin15599999_996p7 : total (groupBill 15599999 20 50 100000 block20_996) 62344 13 = 5310129610800 := by decide +kernel
+theorem fin15599999_996p8 : total (groupBill 15599999 20 50 100000 block20_996) 70536 13 = 8658951701571 := by decide +kernel
+theorem fin15599999_996p9 : total (groupBill 15599999 20 50 100000 block20_996) 78728 13 = 41575372138521 := by decide +kernel
+theorem fin15599999_996p10 : total (groupBill 15599999 20 50 100000 block20_996) 86920 13 = 42167685659184 := by decide +kernel
+theorem fin15599999_996p11 : total (groupBill 15599999 20 50 100000 block20_996) 95112 13 = 19667392251039 := by decide +kernel
+theorem fin15599999_996p12 : total (groupBill 15599999 20 50 100000 block20_996) 103304 13 = 0 := by decide +kernel
+theorem fin15599999_996p13 : total (groupBill 15599999 20 50 100000 block20_996) 111496 13 = 0 := by decide +kernel
+theorem fin15599999_996p14 : total (groupBill 15599999 20 50 100000 block20_996) 119688 13 = 0 := by decide +kernel
+theorem fin15599999_996p15 : total (groupBill 15599999 20 50 100000 block20_996) 127880 13 = 0 := by decide +kernel
+theorem fin15599999_996 : total (groupBill 15599999 20 50 100000 block20_996) 5000 17 = 1045472436677007 :=
+  (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 5000 16 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 5000 15 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 5000 14 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 5000 13 fin15599999_996p0 fin15599999_996p1) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 21384 13 fin15599999_996p2 fin15599999_996p3)) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 37768 14 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 37768 13 fin15599999_996p4 fin15599999_996p5) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 54152 13 fin15599999_996p6 fin15599999_996p7))) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 70536 15 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 70536 14 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 70536 13 fin15599999_996p8 fin15599999_996p9) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 86920 13 fin15599999_996p10 fin15599999_996p11)) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 103304 14 (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 103304 13 fin15599999_996p12 fin15599999_996p13) (joinB15599999x996 (groupBill 15599999 20 50 100000 block20_996) 119688 13 fin15599999_996p14 fin15599999_996p15))))
+#print axioms fin15599999_996
+end RecordPacking.Window
