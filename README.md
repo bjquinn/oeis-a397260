@@ -27,6 +27,19 @@ The scoreboard can be infinite even though a single comparison involves only fin
 3. **Unbounded lengths.** The upper and lower bounds have a common power of nine. Removing it allows one checked comparison to work for arbitrarily many middle digits. Additional estimates cover the narrow windows that are too close for this first comparison. The theorem [far_all](Proof/FarAll.lean) covers all exponents from 15 for the three families with leading multipliers, and from 16 for the two pure powers of ten minus a constant.
 4. **Shorter lengths.** At scale $K$ the comparison targets in increasing order are $6\cdot10^K-12$, $8\cdot10^K-2$, $10^{K+1}-4$, $10^{K+1}-2$ and $16\cdot10^K-4$, subject to their starting exponents. The early record checks and [scale eight](Proof/Record39.lean) cover the first 39 targets. For scales 9 through 14 a [recursive proof](Proof/JoinGate.lean) either certifies a bound for an entire block or proves all its remaining branches. At a fixed length, [prime certificates](Proof/Pratt.lean) and [a divisor-sum bound](Proof/PrattChain.lean) settle individual comparisons. The [coverage argument](Proof/Switch.lean) combines the bands, so the verifier checks omissions as well as the arithmetic.
 
+## How the proof matches Left to Solve’s four steps
+
+[Reduction #280209](https://github.com/lefttosolve2/open-math-agents/pull/280209) groups the comparisons by size. [CertificateBridge.lean](Proof/CertificateBridge.lean) proves all four hypotheses using the modules in this repository.
+
+| Step | What Lean verifies |
+|---|---|
+| H1 | The first 24 distinct record candidates, up to 1,599,996 |
+| H2 | Ten more records, from 5,999,988 to 159,999,996 |
+| H3 | A strict upper bound on every earlier competitor at scales 8 through 14 |
+| H4 | All five families at every larger scale, with no upper limit |
+
+[Assembled.lean](Proof/Assembled.lean) applies the reduction to those proofs. The reduction uses the import from this repository and the local name `RecordPacking.Target` for the registered proposition. Its mathematical content is unchanged. The three declarations in [the axiom report](audit.txt) cover the original result, the four hypotheses together, and the result obtained by applying the reduction. Left to Solve checks each submitted file independently.
+
 ## Reproduce the Lean verification
 
 The proof is a modular Lean 4.33.1 development. The final statement is `OMA.S_oeis_a397260.verified_all`. It has no additional hypotheses. Its reported axioms are `propext`, `Classical.choice` and `Quot.sound`. The local definitions and the five conclusions are copied from the registered statement. No proof of that statement is imported.

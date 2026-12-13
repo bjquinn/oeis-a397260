@@ -9,7 +9,11 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "Proof"
-REPORT = "'OMA.S_oeis_a397260.verified_all' depends on axioms: [propext, Classical.choice, Quot.sound]"
+REPORTS = {
+    "FullProof": "'OMA.S_oeis_a397260.verified_all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "CertificateBridge": "'RecordPacking.Certified.checked_steps' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "Assembled": "'OMA.R_oeis_a397260_R2.assembled' depends on axioms: [propext, Classical.choice, Quot.sound]",
+}
 
 def verify_sources():
     entries = (ROOT/"SHA256SUMS").read_text(encoding="utf-8").splitlines()
@@ -33,6 +37,7 @@ def verify_sources():
         order.append(name)
     visit("TwoFamilies")
     visit("FullProof")
+    visit("Assembled")
     if done != {p.stem for p in SRC.glob("*.lean")}:
         raise SystemExit("The local source tree and import graph disagree.")
     print("Found",len(order),"Lean modules.")
@@ -60,10 +65,10 @@ def main():
             if run.returncode or "sorryAx" in run.stdout:
                 print(run.stdout)
                 raise SystemExit("Lean failed on "+name)
-            if name=="FullProof":
+            if name in REPORTS:
                 print(run.stdout)
-                if REPORT not in run.stdout: raise SystemExit("Unexpected final axiom report")
-    print("Lean verified all five families.")
+                if REPORTS[name] not in run.stdout: raise SystemExit("Unexpected final axiom report")
+    print("Lean verified all five families and their four-part reduction.")
 
 if __name__=="__main__":
     main()
